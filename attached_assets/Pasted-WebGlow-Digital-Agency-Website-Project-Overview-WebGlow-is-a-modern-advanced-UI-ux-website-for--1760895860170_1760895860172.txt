@@ -1,0 +1,117 @@
+WebGlow - Digital Agency Website
+Project Overview
+WebGlow is a modern, advanced UI ux website for a digital agency that helps MSMEs (Micro, Small, and Medium Enterprises) in India build their online presence. The site features a stunning design with gradient effects, smooth animations, and an integrated personal web messenger system.
+
+Key Features
+Public Website
+Hero Section: Full-screen gradient hero with animated glow effects and trust indicators
+Services: Showcase of three main services (Website Design, Social Media Management, )
+About: Mission, vision, core values, and why choose WebGlow
+Portfolio: Success stories from real clients with results
+Contact: Split layout with messenger and contact information
+Footer: Comprehensive footer with newsletter signup and social links
+Personal Web Messenger
+Firebase Authentication: email sign-in with phone number collection
+Real-time Messaging: Users can send messages directly to WebGlow team
+User-Specific Views: Each user only sees their own conversation
+Admin Dashboard Ready: Backend supports viewing all messages (frontend admin dashboard can be added later)
+GitHub Integration: All messages are automatically saved to a GitHub repository
+Tech Stack
+Frontend
+React with TypeScript
+Tailwind CSS for styling
+Shadcn UI components
+Framer Motion (available for animations)
+Firebase SDK for authentication
+React Query for data fetching
+Backend
+Express.js
+Firebase authentication integration
+GitHub API (@octokit/rest) for message persistence
+In-memory storage (MemStorage) for development
+Zod for validation
+Architecture
+Data Models
+Users: Firebase UID, email, display name, phone number, photo URL
+Messages: Content, user ID, isFromAdmin flag, timestamps
+API Endpoints
+POST /api/user - Create or update user with Firebase UID
+GET /api/user?firebaseUid=xxx - Get user by Firebase UID
+GET /api/messages?userId=xxx - Get messages for a specific user
+GET /api/messages/all - Get all messages (admin)
+POST /api/messages - Create a new message
+GET /api/health - Health check
+GitHub Message Storage
+Messages are automatically saved to a GitHub repository in the following structure:
+
+messages/
+  {firebaseUid}/
+    {timestamp}-{messageId}.json
+Each file contains:
+
+Message details (id, content, timestamps)
+User information (email, name, phone)
+Metadata (version, savedAt timestamp)
+Design System
+Colors
+Primary: Deep Purple (270 70% 25%) - Used for primary actions and branding
+Chart-2: Electric Blue (220 85% 55%) - Used for secondary accents
+Gradient: Purple to Blue diagonal gradients throughout
+Typography
+Font: Inter (400-800 weights)
+Clean, modern, professional aesthetic
+Visual Effects
+Glow effects on buttons and cards (box-shadow with blur)
+Hover elevations using custom Tailwind utilities
+Smooth transitions and animations
+Glass morphism effects in messenger
+Environment Variables
+Required Secrets
+VITE_FIREBASE_PROJECT_ID - Firebase project ID
+VITE_FIREBASE_APP_ID - Firebase app ID
+VITE_FIREBASE_API_KEY - Firebase API key
+GITHUB_TOKEN - GitHub personal access token with repo scope
+SESSION_SECRET - Session secret (pre-configured)
+Firebase Setup Instructions
+Go to Firebase Console
+Create a new project
+Add a Web app
+Enable Google sign-in in Authentication > Sign-in method
+Add Replit Dev URL to Authorized domains
+Copy projectId, apiKey, and appId to Replit Secrets
+GitHub Setup Instructions
+Create a repository named messages (or your preferred name)
+Generate a Personal Access Token with repo scope
+Add token to Replit Secrets as GITHUB_TOKEN
+Update GITHUB_OWNER in server/github.ts to your GitHub username
+Development
+Running the Application
+The workflow "Start application" runs npm run dev which starts both:
+
+Express server (backend)
+Vite dev server (frontend)
+Both are served on the same port for seamless integration.
+
+Adding New Messages
+Messages are stored in memory during development. For production, consider:
+
+PostgreSQL database for persistent storage
+Firebase Firestore for real-time features
+Keep GitHub backup for compliance/archival
+User Flow
+User visits website and explores services
+User navigates to Contact section
+User clicks to message WebGlow
+User signs in with Google
+User enters phone number
+User can now send messages
+Messages appear in chat interface instantly
+Messages are saved to GitHub repository
+Future Enhancements
+Admin dashboard to view and respond to all messages
+Real-time notifications for new messages
+File/image attachment support
+Message read receipts
+Automated responses for common queries
+Analytics dashboard
+PostgreSQL persistence instead of in-memory storage
